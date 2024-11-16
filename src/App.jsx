@@ -29,7 +29,6 @@ function App() {
     const [newLeftList, newRightList] = manageCheckList(leftList, rightList);
     setRightList([...newRightList]);
     setLeftList([...newLeftList]);
-    
   }
 
   function shiftCheckedItemsToRight() {
@@ -41,7 +40,8 @@ function App() {
   function manageCheckList(moveToList, moveFromList) {
     let newMoveToList = moveToList;
     let newMoveFromList = moveFromList;
-    checkedItem.forEach((item,index) => {
+    let newCheckedItems = [];
+    checkedItem.forEach((item, index) => {
       if (newMoveToList.indexOf(item[1]) === -1) {
         newMoveToList.push(item[1]);
         item[0].children[0].checked = false;
@@ -49,10 +49,12 @@ function App() {
         if (ItemIndex !== -1) {
           newMoveFromList.splice(ItemIndex, 1);
         }
-        checkedItem.splice(index,1);
+      } else {
+        newCheckedItems.push(item);
       }
     });
 
+    setCheckedItems([...newCheckedItems]);
     return [newMoveToList, newMoveFromList];
   }
 
