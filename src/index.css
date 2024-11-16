@@ -1,0 +1,60 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: hsl(0, 0%, 100%);
+}
+
+#root {
+  display: flex;
+  justify-content: center;
+  margin: 3rem;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+}
+
+.list-box {
+  border: 1px solid black;
+  width: 200px;
+  height: 300px;
+  padding: 0.3rem;
+}
+
+.buttons-div {
+  display: flex;
+  flex-direction: column;
+  margin: 0.3rem;
+  gap: 0.5rem;
+}
+
+.buttons-div button {
+  padding: 0.2rem 1.3rem;
+}
+
+.buttons-div button:disabled {
+  cursor: not-allowed;
+}
+
+li {
+  list-style-type: none;
+  margin: 0.5rem;
+}
+
+input {
+  margin-right: 0.2rem;
+  pointer-events: none;
+}
+
+
+
+
+
+
+
+
