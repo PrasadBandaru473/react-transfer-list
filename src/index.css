@@ -35,6 +35,7 @@ body {
 
 .buttons-div button {
   padding: 0.2rem 1.3rem;
+  cursor: pointer;
 }
 
 .buttons-div button:disabled {
@@ -44,6 +45,7 @@ body {
 li {
   list-style-type: none;
   margin: 0.5rem;
+  cursor: pointer;
 }
 
 input {

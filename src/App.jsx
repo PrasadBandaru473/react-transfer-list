@@ -29,27 +29,27 @@ function App() {
     const [newLeftList, newRightList] = manageCheckList(leftList, rightList);
     setRightList([...newRightList]);
     setLeftList([...newLeftList]);
-    setCheckedItems([]);
+    
   }
 
   function shiftCheckedItemsToRight() {
     const [newRightList, newLeftList] = manageCheckList(rightList, leftList);
     setRightList([...newRightList]);
     setLeftList([...newLeftList]);
-    setCheckedItems([]);
   }
 
   function manageCheckList(moveToList, moveFromList) {
     let newMoveToList = moveToList;
     let newMoveFromList = moveFromList;
-    checkedItem.forEach((item) => {
+    checkedItem.forEach((item,index) => {
       if (newMoveToList.indexOf(item[1]) === -1) {
         newMoveToList.push(item[1]);
         item[0].children[0].checked = false;
-      }
-      let index = newMoveFromList.indexOf(item[1]);
-      if (index !== -1) {
-        newMoveFromList.splice(index, 1);
+        let ItemIndex = newMoveFromList.indexOf(item[1]);
+        if (ItemIndex !== -1) {
+          newMoveFromList.splice(ItemIndex, 1);
+        }
+        checkedItem.splice(index,1);
       }
     });
 
@@ -77,10 +77,10 @@ function App() {
     if (checkedItem.length === 0) {
       return true;
     }
-    let disabled = false;
+    let disabled = true;
     checkedItem.forEach((item) => {
-      if (item[0].children[0].checked && list.indexOf(item[1]) !== -1) {
-        disabled = true;
+      if (list.includes(item[1])) {
+        disabled = false;
       }
     });
 
@@ -98,13 +98,13 @@ function App() {
         />
         <Button
           onClick={shiftCheckedItemsToRight}
-          disabled={isButtonDisabled(rightList)}
+          disabled={isButtonDisabled(leftList)}
           label=">"
         />
         <Button
           onClick={shiftCheckedItemsToLeft}
           label="<"
-          disabled={isButtonDisabled(leftList)}
+          disabled={isButtonDisabled(rightList)}
         />
         <Button
           onClick={shiftToLeft}
