@@ -45,12 +45,11 @@ body {
 li {
   list-style-type: none;
   margin: 0.5rem;
-  cursor: pointer;
 }
 
 input {
   margin-right: 0.2rem;
-  pointer-events: none;
+  cursor: pointer;
 }
 
 

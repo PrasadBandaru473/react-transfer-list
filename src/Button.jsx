@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 
-const Button = ({ onClick, label, disabled = true}) => {
+const Button = ({ onClick, label, disabled}) => {
   return (
     <button onClick={onClick} disabled={disabled}>
       {label}

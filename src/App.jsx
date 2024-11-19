@@ -11,87 +11,56 @@ function App() {
     "Canada",
   ]);
   const [rightList, setRightList] = useState([]);
-  const [checkedItem, setCheckedItems] = useState([]);
+  const [leftCheckedItems, setLeftCheckedItems] = useState(new Set());
+  const [rightCheckedItems, setRightCheckedItems] = useState(new Set());
 
   function shiftToRight() {
     setRightList([...rightList, ...leftList]);
     setLeftList([]);
-    setCheckedItems([]);
+    setLeftCheckedItems(new Set());
   }
 
   function shiftToLeft() {
     setLeftList([...leftList, ...rightList]);
     setRightList([]);
-    setCheckedItems([]);
+    setRightCheckedItems(new Set());
   }
 
   function shiftCheckedItemsToLeft() {
-    const [newLeftList, newRightList] = manageCheckList(leftList, rightList);
-    setRightList([...newRightList]);
+    const newLeftList = [...leftList, ...rightCheckedItems];
     setLeftList([...newLeftList]);
+    const newRightList = rightList.filter((ele) => !rightCheckedItems.has(ele));
+    setRightList([...newRightList]);
+    setRightCheckedItems(new Set());
   }
 
   function shiftCheckedItemsToRight() {
-    const [newRightList, newLeftList] = manageCheckList(rightList, leftList);
+    const newRightList = [...rightList, ...leftCheckedItems];
     setRightList([...newRightList]);
+    const newLeftList = leftList.filter((ele) => !leftCheckedItems.has(ele));
     setLeftList([...newLeftList]);
+    setLeftCheckedItems(new Set());
   }
 
-  function manageCheckList(moveToList, moveFromList) {
-    let newMoveToList = moveToList;
-    let newMoveFromList = moveFromList;
-    let newCheckedItems = [];
-    checkedItem.forEach((item, index) => {
-      if (newMoveToList.indexOf(item[1]) === -1) {
-        newMoveToList.push(item[1]);
-        item[0].children[0].checked = false;
-        let ItemIndex = newMoveFromList.indexOf(item[1]);
-        if (ItemIndex !== -1) {
-          newMoveFromList.splice(ItemIndex, 1);
-        }
-      } else {
-        newCheckedItems.push(item);
-      }
-    });
-
-    setCheckedItems([...newCheckedItems]);
-    return [newMoveToList, newMoveFromList];
-  }
-
-  function itemChecked(e, list, index) {
-    let isChecked = e.target.children[0].checked;
-    if (isChecked) {
-      e.target.children[0].checked = false;
-      let newCheckedItem = checkedItem.filter(
-        (item) => item[1] !== list[index]
-      );
-      setCheckedItems(newCheckedItem);
+  function handleClick(list, checkedItems, setCheckedItems, index) {
+    const newCheckeditem = new Set(checkedItems);
+    if (newCheckeditem.has(list[index])) {
+      newCheckeditem.delete(list[index]);
     } else {
-      e.target.children[0].checked = true;
-      if (checkedItem.indexOf(list[index]) === -1) {
-        let newCheckedList = [...checkedItem, [e.target, list[index]]];
-        setCheckedItems(newCheckedList);
-      }
+      newCheckeditem.add(list[index]);
     }
-  }
-
-  function isButtonDisabled(list) {
-    if (checkedItem.length === 0) {
-      return true;
-    }
-    let disabled = true;
-    checkedItem.forEach((item) => {
-      if (list.includes(item[1])) {
-        disabled = false;
-      }
-    });
-
-    return disabled;
+    setCheckedItems(new Set(newCheckeditem));
   }
 
   return (
     <div className="container">
-      <ListBox list={leftList} onItemChecked={itemChecked} />
+      <ListBox
+        list={leftList}
+        onChange={(index) =>
+          handleClick(leftList, leftCheckedItems, setLeftCheckedItems, index)
+        }
+        checkedItems={new Set(leftCheckedItems)}
+      />
       <div className="buttons-div">
         <Button
           onClick={shiftToRight}
@@ -100,13 +69,13 @@ function App() {
         />
         <Button
           onClick={shiftCheckedItemsToRight}
-          disabled={isButtonDisabled(leftList)}
+          disabled={leftCheckedItems.size === 0}
           label=">"
         />
         <Button
           onClick={shiftCheckedItemsToLeft}
           label="<"
-          disabled={isButtonDisabled(rightList)}
+          disabled={rightCheckedItems.size === 0}
         />
         <Button
           onClick={shiftToLeft}
@@ -114,7 +83,13 @@ function App() {
           disabled={rightList.length === 0}
         />
       </div>
-      <ListBox list={rightList} onItemChecked={itemChecked} />
+      <ListBox
+        list={rightList}
+        onChange={(index) =>
+          handleClick(rightList, rightCheckedItems, setRightCheckedItems, index)
+        }
+        checkedItems={new Set(rightCheckedItems)}
+      />
     </div>
   );
 }
